@@ -1,2 +1,9 @@
 **/*/res/values/secrets.xml
 github.properties
+.gradle/
+build/
+.idea/
+local.properties
+*.iml
+.DS_Store
+.kotlin/

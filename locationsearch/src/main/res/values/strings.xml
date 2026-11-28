@@ -1,9 +1,12 @@
 <resources>
-    <string name="app_name">Location Search Sample</string>
-    <string name="position_stack_api_key" translatable="false">undefined</string>
-    <string name="location_iq_api_key" translatable="false">undefined</string>
-    <string name="search">Search</string>
-    <string name="search_hint">Search location</string>
-    <string name="lib_api_error">Ooops… something went wrong :(\nPlease try again later</string>
-    <string name="location_hint_minimum_size">Type at least 3 letters</string>
+    <string name="lib_search">Search</string>
+    <string name="lib_search_hint">Search location</string>
+    <string name="lib_back">Back</string>
+    <string name="lib_clear">Clear</string>
+    <string name="lib_min_query_hint">Type at least %1$d letters</string>
+    <string name="lib_no_results">No places found. Try a different search.</string>
+    <string name="lib_error_network">No connection. Check your internet and try again.</string>
+    <string name="lib_error_rate_limited">Too many searches. Please wait a moment and try again.</string>
+    <string name="lib_error_unauthorized">The search service rejected the API key.</string>
+    <string name="lib_error_unknown">Something went wrong. Please try again later.</string>
 </resources>

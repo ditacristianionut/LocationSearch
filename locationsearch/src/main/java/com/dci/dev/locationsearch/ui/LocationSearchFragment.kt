@@ -4,45 +4,31 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
-import com.dci.dev.locationsearch.domain.model.Location
+import com.dci.dev.locationsearch.LocationSearch
+import com.dci.dev.locationsearch.domain.Location
 
+/** Shim for View-based hosts. Set [locationSearch] before the fragment is attached. */
+@Deprecated("Use the LocationSearchScreen composable.", ReplaceWith("LocationSearchScreen"))
+public class LocationSearchFragment : Fragment() {
 
-class LocationSearchFragment : Fragment() {
+    public var locationSearch: LocationSearch? = null
+    public var onLocationSelected: ((Location) -> Unit)? = null
 
-    companion object {
-        fun newInstance() = LocationSearchFragment()
-    }
-
-    private val viewModel: LocationSearchViewModel by lazy {
-        ViewModelProvider(this)[LocationSearchViewModel::class.java]
-    }
-    var onLocationSelectedCallback: ((Location) -> Unit)? = null
-
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        return ComposeView(requireContext()).apply {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
+        ComposeView(requireContext()).apply {
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
-
-                val searchResults by viewModel.searchResult.observeAsState(emptyList())
-                val screenState by viewModel.screenState.observeAsState(ScreenState.Idle)
-
-                SearchScreen(
-                    searchQuery = viewModel.searchQueryText.value,
-                    searchResults = searchResults,
-                    screenState = screenState,
-                    onSearchQueryChange = viewModel::validateSearchQuery,
-                    search = viewModel::search,
-                    onItemSelected = { onLocationSelectedCallback?.invoke(it) },
-                    onBackPressed = { activity?.onBackPressed() }
-                )
+                val search = locationSearch ?: error("LocationSearchFragment.locationSearch must be set")
+                LocationSearchTheme {
+                    LocationSearchScreen(
+                        locationSearch = search,
+                        onLocationSelected = { onLocationSelected?.invoke(it) },
+                        onBack = { parentFragmentManager.popBackStack() },
+                    )
+                }
             }
         }
-    }
 }
